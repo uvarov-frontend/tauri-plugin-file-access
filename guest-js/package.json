@@ -1,0 +1,44 @@
+{
+  "name": "tauri-plugin-file-access-api",
+  "version": "1.0.0",
+  "description": "JavaScript API for tauri-plugin-file-access",
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "build": "tsc"
+  },
+  "files": [
+    "dist-js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uvarov-frontend/tauri-plugin-file-access.git",
+    "directory": "guest-js"
+  },
+  "bugs": {
+    "url": "https://github.com/uvarov-frontend/tauri-plugin-file-access/issues"
+  },
+  "homepage": "https://github.com/uvarov-frontend/tauri-plugin-file-access",
+  "keywords": [
+    "tauri",
+    "tauri-plugin",
+    "file",
+    "share",
+    "picker"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist-js/index.d.ts",
+      "import": "./dist-js/index.js"
+    }
+  },
+  "peerDependencies": {
+    "@tauri-apps/api": ">=2.10.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

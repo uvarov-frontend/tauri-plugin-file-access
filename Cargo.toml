@@ -1,0 +1,47 @@
+[package]
+name = "tauri-plugin-file-access"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.77.2"
+build = "build.rs"
+links = "tauri-plugin-file-access"
+description = "Native text file import/export plugin for Tauri"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/uvarov-frontend/tauri-plugin-file-access"
+homepage = "https://github.com/uvarov-frontend/tauri-plugin-file-access"
+documentation = "https://docs.rs/tauri-plugin-file-access"
+readme = "README.MD"
+keywords = ["tauri", "plugin", "file", "picker", "share"]
+categories = ["filesystem"]
+include = [
+  "Cargo.toml",
+  "build.rs",
+  "src/**",
+  "android/build.gradle.kts",
+  "android/settings.gradle",
+  "android/src/**",
+  "ios/Package.swift",
+  "ios/Sources/**",
+  "permissions/**",
+  "README.MD",
+  "LICENSE-APACHE",
+  "LICENSE-MIT",
+  "PUBLISHING.md",
+]
+
+[lib]
+name = "tauri_plugin_file_access"
+path = "src/lib.rs"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1.0", features = ["derive"] }
+tauri = { version = "2.10.2", features = [] }
+
+[target.'cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))'.dependencies]
+rfd = "0.16"
+tokio = { version = "1", features = ["fs", "io-util"] }
+
+[build-dependencies]
+tauri-plugin = { version = "2.5.3", features = ["build"] }

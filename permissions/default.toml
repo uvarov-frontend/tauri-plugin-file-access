@@ -1,0 +1,3 @@
+[default]
+description = "Default permissions for file import and export commands."
+permissions = ["allow-save-file", "allow-open-file", "allow-open-files"]
